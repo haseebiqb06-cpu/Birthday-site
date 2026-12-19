@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#830000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Happy Birthday Ayesha — An interactive animated celebration." />
+  <title>Happy Birthday Ayesha</title>
+
+  <!-- Fonts: Editorial Display, Clean UI, Expressive Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/theme.css?v=11" />
+  <link rel="stylesheet" href="./css/section1.css?v=11" />
+  <link rel="stylesheet" href="./css/section2.css?v=11" />
+  <link rel="stylesheet" href="./css/section3.css?v=11" />
+  <link rel="stylesheet" href="./css/section4.css?v=11" />
+  <link rel="stylesheet" href="./css/section5.css?v=11" />
+</head>
+<body>
+  <!-- Ambient Background Canvas (floating crimson petals & bokeh) -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Foreground Blazing Fireworks & Celebration Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Velvet Lighting & Vignette Layer -->
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="glow-orb glow-orb--top"></div>
+    <div class="glow-orb glow-orb--bottom"></div>
+    <div class="velvet-grain"></div>
+  </div>
+
+  <!-- Full-Screen Velvet Curtain Transition Overlay -->
+  <div id="transition-curtain" class="transition-curtain" aria-hidden="true">
+    <div class="curtain-panel curtain-panel--left">
+      <div class="curtain-sheen"></div>
+    </div>
+    <div class="curtain-panel curtain-panel--right">
+      <div class="curtain-sheen"></div>
+    </div>
+    <div class="curtain-center-flash"></div>
+  </div>
+
+  <!-- Radial Crimson Bloom Transition Overlay -->
+  <div id="transition-bloom" class="transition-bloom" aria-hidden="true">
+    <div class="transition-bloom__circle"></div>
+  </div>
+
+  <!-- Main Full-Screen Section Stage -->
+  <main id="stage" class="stage">
+    <!-- =========================================================
+         SECTION 1: THE VELVET SEAL — OPENING REVEAL FOR AYESHA
+         ========================================================= -->
+    <section
+      id="section-1"
+      class="scene scene--active s1"
+      data-scene="0"
+      aria-label="Opening Invitation for Ayesha"
+    >
+      <div class="s1-frame" aria-hidden="true">
+        <span class="s1-corner s1-corner--tl"></span>
+        <span class="s1-corner s1-corner--tr"></span>
+        <span class="s1-corner s1-corner--bl"></span>
+        <span class="s1-corner s1-corner--br"></span>
+      </div>
+
+      <div class="s1-watermark" aria-hidden="true">AYESHA</div>
+
+      <div class="s1-content">
+        <div class="s1-badge reveal-item" style="--delay: 0.1s">
+          <span class="s1-badge-dot"></span>
+          <span>A BIRTHDAY CELEBRATION</span>
+          <span class="s1-badge-dot"></span>
+        </div>
+
+        <div class="s1-envelope-wrap reveal-item" style="--delay: 0.25s">
+          <div class="s1-orbit-ring" aria-hidden="true">
+            <span class="s1-spark s1-spark--1">✦</span>
+            <span class="s1-spark s1-spark--2">✦</span>
+            <span class="s1-spark s1-spark--3">•</span>
+            <span class="s1-spark s1-spark--4">✦</span>
+          </div>
+
+          <button
+            id="s1-envelope-btn"
+            class="s1-envelope"
+            type="button"
+            aria-label="Open Ayesha's Birthday Invitation"
+          >
+            <span class="s1-envelope-aura" aria-hidden="true"></span>
+            <span class="s1-env-back" aria-hidden="true"></span>
+
+            <span class="s1-env-card" aria-hidden="true">
+              <span class="s1-env-card-label">HAPPY BIRTHDAY</span>
+              <span class="s1-env-card-name">Ayesha</span>
+              <span class="s1-env-card-line"></span>
+            </span>
+
+            <span class="s1-env-front" aria-hidden="true"></span>
+            <span class="s1-env-flap" aria-hidden="true"></span>
+
+            <span class="s1-seal" aria-hidden="true">
+              <span class="s1-seal-pulse"></span>
+              <span class="s1-seal-pulse s1-seal-pulse--2"></span>
+              <span class="s1-seal-core">A</span>
+            </span>
+          </button>
+        </div>
+
+        <header class="s1-header">
+          <p class="s1-eyebrow reveal-item" style="--delay: 0.4s">
+            Especially crafted for
+          </p>
+          <h1 class="s1-title reveal-item" style="--delay: 0.52s" aria-label="Ayesha">
+            <span class="s1-letter" style="--i: 0">A</span>
+            <span class="s1-letter" style="--i: 1">y</span>
+            <span class="s1-letter" style="--i: 2">e</span>
+            <span class="s1-letter" style="--i: 3">s</span>
+            <span class="s1-letter" style="--i: 4">h</span>
+            <span class="s1-letter" style="--i: 5">a</span>
+          </h1>
+          <p class="s1-subtitle reveal-item" style="--delay: 0.72s">
+            Break the seal to unwrap your birthday story
+          </p>
+        </header>
+
+        <div class="s1-actions reveal-item" style="--delay: 0.88s">
+          <button id="s1-enter-btn" class="cta-btn cta-btn--blink" type="button">
+            <span class="cta-btn__ring" aria-hidden="true"></span>
+            <span class="cta-btn__ring cta-btn__ring--2" aria-hidden="true"></span>
+            <span class="cta-btn__shine-mask" aria-hidden="true">
+              <span class="cta-btn__shine"></span>
+            </span>
+            <span class="cta-btn__text">OPEN INVITATION</span>
+            <span class="cta-btn__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m13 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="s1-swipe-cue reveal-item" style="--delay: 1.05s" aria-hidden="true">
+          <span class="s1-swipe-chevrons">
+            <span></span>
+            <span></span>
+          </span>
+          <span class="s1-swipe-label">Tap or swipe up</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: GRAND BIRTHDAY CELEBRATION HERO
+         ========================================================= -->
+    <section
+      id="section-2"
+      class="scene s2"
+      data-scene="1"
+      aria-label="Happy Birthday Ayesha Celebration"
+    >
+      <!-- Rotating Radiant Spotlight Rays -->
+      <div class="s2-rays" aria-hidden="true"></div>
+
+      <!-- Floating Interactive Poppable Balloons -->
+      <div class="s2-balloons" aria-label="Floating birthday balloons">
+        <button class="s2-balloon" type="button" aria-label="Pop red balloon" style="--x: 5%; --dur: 9.5s; --delay: 0s;"></button>
+        <button class="s2-balloon s2-balloon--black" type="button" aria-label="Pop black balloon" style="--x: 14%; --dur: 11.5s; --delay: 2.2s;"></button>
+        <button class="s2-balloon s2-balloon--ruby" type="button" aria-label="Pop ruby balloon" style="--x: 80%; --dur: 10.2s; --delay: 0.9s;"></button>
+        <button class="s2-balloon" type="button" aria-label="Pop vivid red balloon" style="--x: 88%; --dur: 12s; --delay: 3.4s;"></button>
+        <button class="s2-balloon s2-balloon--black" type="button" aria-label="Pop black balloon" style="--x: 22%; --dur: 13s; --delay: 5.5s;"></button>
+        <button class="s2-balloon s2-balloon--ruby" type="button" aria-label="Pop ruby balloon" style="--x: 72%; --dur: 11s; --delay: 4.8s;"></button>
+      </div>
+
+      <div class="s2-content">
+        <!-- Crown Crest + Welcome Ribbon -->
+        <div class="s2-crest s2-anim" style="--s2-delay: 0.08s">
+          <div class="s2-crown-wrap" aria-hidden="true">
+            <span class="s2-crown-ring"></span>
+            <svg class="s2-crown-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 18h18v2H3v-2zm0-2L1.5 7.5 7 11l5-7 5 7 5.5-3.5L21 16H3z" />
+            </svg>
+          </div>
+          <span class="s2-pill">✦ WELCOME TO YOUR SPECIAL DAY ✦</span>
+        </div>
+
+        <!-- Expressive Welcome + Happiest Birthday Ayesha -->
+        <header class="s2-headline s2-anim" style="--s2-delay: 0.22s">
+          <span class="s2-welcome-tag">Welcome</span>
+          <span class="s2-script">Happiest Birthday</span>
+          <div class="s2-name-wrap">
+            <h2 class="s2-name">AYESHA</h2>
+            <span class="s2-underline" aria-hidden="true"></span>
+          </div>
+        </header>
+
+        <!-- Frosted Luxury First Birthday Wish Card -->
+        <div class="s2-card s2-anim" style="--s2-delay: 0.4s">
+          <p class="s2-message">
+            First and foremost, wishing you the <strong>happiest birthday ever, Ayesha!</strong>
+            May this new year bring you endless joy, bright smiles, love, and every dream your heart holds.
+          </p>
+          <div class="s2-tags">
+            <span class="s2-tag" style="--t-delay: 0s">✦ Queen of the Day</span>
+            <span class="s2-tag" style="--t-delay: 0.5s">✦ Stay Shining</span>
+            <span class="s2-tag" style="--t-delay: 1s">✦ So Special</span>
+          </div>
+        </div>
+
+        <!-- Interactive Fireworks + Next Section CTA -->
+        <div class="s2-actions s2-anim" style="--s2-delay: 0.56s">
+          <button id="s2-spark-btn" class="s2-spark-btn" type="button">
+            <span>🎆</span>
+            <span>MORE FIREWORKS</span>
+          </button>
+
+          <button id="s2-next-btn" class="cta-btn cta-btn--blink" type="button">
+            <span class="cta-btn__ring" aria-hidden="true"></span>
+            <span class="cta-btn__ring cta-btn__ring--2" aria-hidden="true"></span>
+            <span class="cta-btn__shine-mask" aria-hidden="true">
+              <span class="cta-btn__shine"></span>
+            </span>
+            <span class="cta-btn__text">NEXT SURPRISE</span>
+            <span class="cta-btn__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m13 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <p class="s2-tap-hint s2-anim" style="--s2-delay: 0.72s">
+          Tap anywhere for sparks · Pop the floating balloons
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: MAKE A WISH — INTERACTIVE BIRTHDAY CAKE
+         ========================================================= -->
+    <section
+      id="section-3"
+      class="scene s3"
+      data-scene="2"
+      aria-label="Interactive Birthday Cake for Ayesha"
+    >
+      <div class="s3-halo" aria-hidden="true"></div>
+
+      <div class="s3-content">
+        <span class="s3-pill s3-anim" style="--s3-delay: 0.08s">✦ CELEBRATING 19 YEARS OF AYESHA ✦</span>
+
+        <header class="s3-header s3-anim" style="--s3-delay: 0.2s">
+          <h2 class="s3-title">Make a Wish, <em>Mree Pyari Ayesha</em></h2>
+          <p id="s3-status" class="s3-status">
+            Tap each glowing candle — or press Blow All to make your 19th birthday wish!
+          </p>
+        </header>
+
+        <!-- Interactive Multi-Tier Red Velvet & Black Ganache Cake -->
+        <div class="s3-cake-stage s3-anim" style="--s3-delay: 0.34s">
+          <!-- 5 Interactive Blowable Candles -->
+          <div class="s3-candles" role="group" aria-label="Birthday cake candles">
+            <button class="s3-candle" type="button" aria-label="Blow out candle 1" aria-pressed="false" style="--f-delay: 0s">
+              <span class="s3-smoke" aria-hidden="true"></span>
+              <span class="s3-flame-wrap" aria-hidden="true">
+                <span class="s3-flame-aura"></span>
+                <span class="s3-flame"></span>
+              </span>
+              <span class="s3-wick" aria-hidden="true"></span>
+              <span class="s3-stick" aria-hidden="true"></span>
+            </button>
+
+            <button class="s3-candle s3-candle--alt" type="button" aria-label="Blow out candle 2" aria-pressed="false" style="--f-delay: 0.18s">
+              <span class="s3-smoke" aria-hidden="true"></span>
+              <span class="s3-flame-wrap" aria-hidden="true">
+                <span class="s3-flame-aura"></span>
+                <span class="s3-flame"></span>
+              </span>
+              <span class="s3-wick" aria-hidden="true"></span>
+              <span class="s3-stick" aria-hidden="true"></span>
+            </button>
+
+            <button class="s3-candle" type="button" aria-label="Blow out candle 3" aria-pressed="false" style="--f-delay: 0.35s">
+              <span class="s3-smoke" aria-hidden="true"></span>
+              <span class="s3-flame-wrap" aria-hidden="true">
+                <span class="s3-flame-aura"></span>
+                <span class="s3-flame"></span>
+              </span>
+              <span class="s3-wick" aria-hidden="true"></span>
+              <span class="s3-stick" aria-hidden="true"></span>
+            </button>
+
+            <button class="s3-candle s3-candle--alt" type="button" aria-label="Blow out candle 4" aria-pressed="false" style="--f-delay: 0.12s">
+              <span class="s3-smoke" aria-hidden="true"></span>
+              <span class="s3-flame-wrap" aria-hidden="true">
+                <span class="s3-flame-aura"></span>
+                <span class="s3-flame"></span>
+              </span>
+              <span class="s3-wick" aria-hidden="true"></span>
+              <span class="s3-stick" aria-hidden="true"></span>
+            </button>
+
+            <button class="s3-candle" type="button" aria-label="Blow out candle 5" aria-pressed="false" style="--f-delay: 0.28s">
+              <span class="s3-smoke" aria-hidden="true"></span>
+              <span class="s3-flame-wrap" aria-hidden="true">
+                <span class="s3-flame-aura"></span>
+                <span class="s3-flame"></span>
+              </span>
+              <span class="s3-wick" aria-hidden="true"></span>
+              <span class="s3-stick" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Top Velvet Tier with Glowing "19" Medallion -->
+          <div class="s3-tier s3-tier--top" aria-hidden="true">
+            <div class="s3-drips">
+              <span style="--dh: 16px"></span>
+              <span style="--dh: 11px"></span>
+              <span style="--dh: 18px"></span>
+              <span style="--dh: 12px"></span>
+              <span style="--dh: 15px"></span>
+            </div>
+            <span class="s3-age-badge">19</span>
+          </div>
+
+          <!-- Bottom Velvet Tier with "Mree Pyari Ayesha" Plaque -->
+          <div class="s3-tier s3-tier--bottom" aria-hidden="true">
+            <div class="s3-drips">
+              <span style="--dh: 14px"></span>
+              <span style="--dh: 20px"></span>
+              <span style="--dh: 12px"></span>
+              <span style="--dh: 19px"></span>
+              <span style="--dh: 13px"></span>
+              <span style="--dh: 17px"></span>
+            </div>
+            <span class="s3-plaque s3-plaque--bottom">Mree Pyari Ayesha</span>
+            <div class="s3-ribbon-band"></div>
+            <div class="s3-pearls">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Glossy Obsidian Cake Plate -->
+          <div class="s3-plate" aria-hidden="true"></div>
+        </div>
+
+        <!-- Revealed Wish Blessing Banner (appears once all 5 candles are blown out!) -->
+        <div class="s3-wish-banner" aria-live="polite">
+          <strong>Mree pyari Ayesha</strong> — Happy 19th Birthday! May your 19th year bring you endless happiness, love, and every dream your heart wishes for.
+        </div>
+
+        <!-- Interactive Controls -->
+        <div class="s3-actions s3-anim" style="--s3-delay: 0.5s">
+          <button id="s3-blow-btn" class="cta-btn cta-btn--blink" type="button">
+            <span class="cta-btn__ring" aria-hidden="true"></span>
+            <span class="cta-btn__ring cta-btn__ring--2" aria-hidden="true"></span>
+            <span class="cta-btn__shine-mask" aria-hidden="true">
+              <span class="cta-btn__shine"></span>
+            </span>
+            <span id="s3-blow-text" class="cta-btn__text">BLOW ALL CANDLES</span>
+          </button>
+
+          <button id="s3-next-btn" class="s3-secondary-btn" type="button">
+            <span>NEXT SURPRISE</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: WHY YOU'RE SO SPECIAL — 3D FLIP CARDS
+         ========================================================= -->
+    <section
+      id="section-4"
+      class="scene s4"
+      data-scene="3"
+      aria-label="Why You're So Special Ayesha"
+    >
+      <div class="s4-content">
+        <span class="s4-pill s4-anim" style="--s4-delay: 0.06s">✦ REASONS YOU'RE UNFORGETTABLE ✦</span>
+
+        <header class="s4-header s4-anim" style="--s4-delay: 0.16s">
+          <h2 class="s4-title">Why You're So Special, <em>Ayesha</em></h2>
+          <p id="s4-progress" class="s4-progress">
+            0 of 6 unlocked — tap any card to flip!
+          </p>
+        </header>
+
+        <div class="s4-grid" role="group" aria-label="6 Birthday Compliment Cards">
+          <!-- Card 1 -->
+          <button class="s4-card" type="button" aria-pressed="false" style="--c-delay: 0.22s">
+            <span class="s4-card-inner">
+              <span class="s4-face s4-face--front">
+                <span class="s4-card-num">01</span>
+                <span class="s4-card-icon" aria-hidden="true">♥</span>
+                <span class="s4-card-front-title">My Heart</span>
+                <span class="s4-card-tap">Tap to flip</span>
+              </span>
+              <span class="s4-face s4-face--back">
+                <span class="s4-back-tag">01 ♥</span>
+                <span class="s4-back-text">U r my love</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 2 -->
+          <button class="s4-card" type="button" aria-pressed="false" style="--c-delay: 0.3s">
+            <span class="s4-card-inner">
+              <span class="s4-face s4-face--front">
+                <span class="s4-card-num">02</span>
+                <span class="s4-card-icon" aria-hidden="true">✦</span>
+                <span class="s4-card-front-title">Your Soul</span>
+                <span class="s4-card-tap">Tap to flip</span>
+              </span>
+              <span class="s4-face s4-face--back">
+                <span class="s4-back-tag">02 ✦</span>
+                <span class="s4-back-text">Your pure heart</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 3 -->
+          <button class="s4-card" type="button" aria-pressed="false" style="--c-delay: 0.38s">
+            <span class="s4-card-inner">
+              <span class="s4-face s4-face--front">
+                <span class="s4-card-num">03</span>
+                <span class="s4-card-icon" aria-hidden="true">♪</span>
+                <span class="s4-card-front-title">Favorite Sound</span>
+                <span class="s4-card-tap">Tap to flip</span>
+              </span>
+              <span class="s4-face s4-face--back">
+                <span class="s4-back-tag">03 ♪</span>
+                <span class="s4-back-text">Your voice "ma theek hu"</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 4 -->
+          <button class="s4-card" type="button" aria-pressed="false" style="--c-delay: 0.46s">
+            <span class="s4-card-inner">
+              <span class="s4-face s4-face--front">
+                <span class="s4-card-num">04</span>
+                <span class="s4-card-icon" aria-hidden="true">★</span>
+                <span class="s4-card-front-title">Cute Side</span>
+                <span class="s4-card-tap">Tap to flip</span>
+              </span>
+              <span class="s4-face s4-face--back">
+                <span class="s4-back-tag">04 ★</span>
+                <span class="s4-back-text">Tumhara gussaa</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 5 -->
+          <button class="s4-card" type="button" aria-pressed="false" style="--c-delay: 0.54s">
+            <span class="s4-card-inner">
+              <span class="s4-face s4-face--front">
+                <span class="s4-card-num">05</span>
+                <span class="s4-card-icon" aria-hidden="true">♛</span>
+                <span class="s4-card-front-title">Your Care</span>
+                <span class="s4-card-tap">Tap to flip</span>
+              </span>
+              <span class="s4-face s4-face--back">
+                <span class="s4-back-tag">05 ♛</span>
+                <span class="s4-back-text">Tumhara mja or larkio sa dor rkhna</span>
+              </span>
+            </span>
+          </button>
+
+          <!-- Card 6 -->
+          <button class="s4-card" type="button" aria-pressed="false" style="--c-delay: 0.62s">
+            <span class="s4-card-inner">
+              <span class="s4-face s4-face--front">
+                <span class="s4-card-num">06</span>
+                <span class="s4-card-icon" aria-hidden="true">∞</span>
+                <span class="s4-card-front-title">One &amp; Only</span>
+                <span class="s4-card-tap">Tap to flip</span>
+              </span>
+              <span class="s4-face s4-face--back">
+                <span class="s4-back-tag">06 ∞</span>
+                <span class="s4-back-text">Tm sab sa alag hu mre jan</span>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="s4-actions s4-anim" style="--s4-delay: 0.7s">
+          <button id="s4-reveal-btn" class="cta-btn cta-btn--compact cta-btn--blink" type="button">
+            <span class="cta-btn__ring" aria-hidden="true"></span>
+            <span class="cta-btn__ring cta-btn__ring--2" aria-hidden="true"></span>
+            <span class="cta-btn__shine-mask" aria-hidden="true">
+              <span class="cta-btn__shine"></span>
+            </span>
+            <span id="s4-reveal-text" class="cta-btn__text">REVEAL ALL CARDS</span>
+          </button>
+
+          <button id="s4-next-btn" class="s4-secondary-btn" type="button">
+            <span>FINAL MESSAGE</span>
+            <span>♥</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: EMOTIONAL PERSONAL LETTER & GRAND FINALE
+         ========================================================= -->
+    <section
+      id="section-5"
+      class="scene s5"
+      data-scene="4"
+      aria-label="Emotional Birthday Letter and Finale for Ayesha"
+    >
+      <div class="s5-heartbeat-glow" aria-hidden="true"></div>
+
+      <!-- Floating Romantic Hearts -->
+      <div class="s5-hearts" aria-hidden="true">
+        <span class="s5-heart" style="--hx: 8%; --hs: 1.25rem; --hd: 9.5s; --hdelay: 0s;">♥</span>
+        <span class="s5-heart" style="--hx: 18%; --hs: 0.9rem; --hd: 11s; --hdelay: 2.4s; --hc: #FFE699;">♥</span>
+        <span class="s5-heart" style="--hx: 82%; --hs: 1.3rem; --hd: 10s; --hdelay: 1.1s;">♥</span>
+        <span class="s5-heart" style="--hx: 91%; --hs: 0.95rem; --hd: 12s; --hdelay: 3.8s; --hc: #BC0202;">♥</span>
+        <span class="s5-heart" style="--hx: 28%; --hs: 0.85rem; --hd: 13s; --hdelay: 5.2s;">♥</span>
+        <span class="s5-heart" style="--hx: 72%; --hs: 1.1rem; --hd: 10.5s; --hdelay: 4.4s; --hc: #FFE699;">♥</span>
+      </div>
+
+      <div class="s5-content">
+        <div class="s5-top s5-anim" style="--s5-delay: 0.08s">
+          <div class="s5-heart-emblem" aria-hidden="true">♥</div>
+          <span class="s5-pill">♥ FROM MY HEART TO YOURS ♥</span>
+        </div>
+
+        <!-- Luxury Velvet Emotional Letter Card -->
+        <article class="s5-letter-card s5-anim" style="--s5-delay: 0.22s" aria-label="Birthday Letter for Ayesha">
+          <div class="s5-letter-body scrollable-area">
+            <h2 class="s5-salutation">Mree Pyari Ayesha,</h2>
+
+            <p class="s5-para" style="--p-delay: 0.45s">
+              Turning <strong>19</strong> is such a precious chapter, and I just want you to know how deeply blessed I feel to have you in my life. From your <em>pure heart</em> and your cute <em>gussaa</em>, to the way your voice heals my whole day with just one <em>"ma theek hu"</em> — you mean more to me than words could ever explain.
+            </p>
+
+            <p class="s5-para" style="--p-delay: 0.78s">
+              Thank you for loving me, caring for me the way nobody else ever could, and always keeping me close to your heart. <strong>Tm sach mein sab sa alag hu, mre jan</strong> — my safe place, my favorite smile, and my greatest blessing.
+            </p>
+
+            <p class="s5-para" style="--p-delay: 1.1s">
+              Ayesha u r the first girl in my life jiska lia mna apna apko change kia plzzzz mre ek request ha jab gussa huti plzz reply kia kro reply ma gusssa sa bat krlia kro lakin reply kia kroo orr mja itna acha lgta ha jab tm mja dosrr larkio sa dor rkhti hu especially jab tmna kha ka ma tumhare muh sa ksi or larki ka name na suno, mja pta ha ma wsa ni hu jesa tme chaiya plzz mja maf krdia kroo or last ma plzzz mja kabi chorna naa
+            </p>
+
+            <div class="s5-signoff">
+              <span class="s5-signoff-small">Always &amp; Forever Yours</span>
+              <span class="s5-signoff-name">Happy 19th Birthday, My Love ♥</span>
+            </div>
+          </div>
+        </article>
+
+        <p class="s5-finale-toast" aria-live="polite">
+          ✨ Happiest 19th Birthday, Mree Pyari Ayesha — Forever My Love ✨
+        </p>
+
+        <div class="s5-actions s5-anim" style="--s5-delay: 0.45s">
+          <button id="s5-celebrate-btn" class="cta-btn cta-btn--compact cta-btn--blink" type="button">
+            <span class="cta-btn__ring" aria-hidden="true"></span>
+            <span class="cta-btn__ring cta-btn__ring--2" aria-hidden="true"></span>
+            <span class="cta-btn__shine-mask" aria-hidden="true">
+              <span class="cta-btn__shine"></span>
+            </span>
+            <span class="cta-btn__text">♥ CELEBRATE FOREVER ♥</span>
+          </button>
+
+          <button id="s5-replay-btn" class="s5-replay-btn" type="button">
+            <span>↺</span>
+            <span>REPLAY FROM START</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Floating Progress Indicator -->
+  <nav class="scene-dots" aria-label="Section navigation">
+    <button class="scene-dot scene-dot--active" data-goto="0" aria-label="Section 1: Opening Invitation"></button>
+    <button class="scene-dot" data-goto="1" aria-label="Section 2: Happiest Birthday Ayesha"></button>
+    <button class="scene-dot" data-goto="2" aria-label="Section 3: 19th Birthday Cake"></button>
+    <button class="scene-dot" data-goto="3" aria-label="Section 4: Flip Cards"></button>
+    <button class="scene-dot" data-goto="4" aria-label="Section 5: Final Emotional Letter"></button>
+  </nav>
+
+  <script type="module" src="./js/app.js?v=11"></script>
+</body>
+</html>

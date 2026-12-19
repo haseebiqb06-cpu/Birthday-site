@@ -1,0 +1,381 @@
+/* ==========================================================================
+   SECTION 4: WHY YOU'RE SO SPECIAL — INTERACTIVE 3D FLIP CARDS FOR AYESHA
+   Palette: #830000 (bg), #BC0202 (ruby), #FF0000 (vivid), #000000 (black)
+   ========================================================================== */
+
+.s4 {
+  overflow: hidden;
+}
+
+.s4-content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(10px, 1.9vh, 18px);
+}
+
+/* Staggered Section 4 Entrance */
+.s4-anim {
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  transition:
+    opacity 0.7s var(--ease-luxury),
+    transform 0.8s var(--ease-spring);
+  transition-delay: var(--s4-delay, 0s);
+}
+
+.s4.is-entered .s4-anim {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Top Ribbon Pill (Black Text on Vivid Red) */
+.s4-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red-ruby), var(--red-vivid), var(--red-ruby));
+  border: 1.5px solid var(--ink-black);
+  color: var(--ink-black);
+  font-size: clamp(0.62rem, 1.9vw, 0.74rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 0, 0, 0.42);
+}
+
+.s4-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.s4-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 7.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--ink-light);
+  text-shadow:
+    0 4px 0 var(--ink-black),
+    0 10px 24px rgba(0, 0, 0, 0.65),
+    0 0 22px rgba(255, 0, 0, 0.45);
+}
+
+.s4-title em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.18em;
+  color: #FFE699;
+  text-shadow: 0 3px 0 var(--ink-black), 0 0 20px rgba(255, 195, 90, 0.65);
+}
+
+.s4-progress {
+  font-size: clamp(0.78rem, 2.3vw, 0.92rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: color 0.35s ease, transform 0.35s var(--ease-spring);
+}
+
+.s4.is-complete .s4-progress {
+  color: #FFE699;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 200, 90, 0.5);
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   RESPONSIVE 3D FLIP CARD GRID (2x3 on Mobile, 3x2 on Tablet/Desktop)
+   ========================================================================== */
+.s4-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.2vw, 20px);
+  padding-inline: clamp(2px, 1vw, 10px);
+}
+
+@media (min-width: 720px) {
+  .s4-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.s4-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(134px, 21vh, 215px);
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px) scale(0.92);
+  transition:
+    opacity 0.65s var(--ease-luxury),
+    transform 0.75s var(--ease-spring);
+  transition-delay: var(--c-delay, 0.2s);
+}
+
+@media (min-width: 720px) {
+  .s4-card {
+    height: clamp(178px, 24vh, 224px);
+  }
+}
+
+.s4.is-entered .s4-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.s4-card:active .s4-card-inner {
+  scale: 0.97;
+}
+
+.s4-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.72s var(--ease-spring), scale 0.2s ease;
+  will-change: transform;
+}
+
+.s4-card.is-flipped .s4-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Shared Face Geometry (iOS Safari, Android Chrome & Desktop Safe) */
+.s4-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.6vw, 22px);
+  overflow: hidden;
+}
+
+/* CARD FRONT: Sleek Obsidian & Velvet Crimson Sealed Look */
+.s4-face--front {
+  z-index: 2;
+  transform: rotateY(0deg);
+  background: linear-gradient(155deg, rgba(188, 2, 2, 0.42) 0%, rgba(18, 0, 0, 0.92) 55%, #000000 100%);
+  border: 2px solid var(--red-vivid);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  gap: clamp(6px, 1.2vh, 10px);
+}
+
+.s4-face--front::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 0, 0, 0.34);
+  pointer-events: none;
+}
+
+.s4-face--front::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.11), transparent);
+  animation: s4CardSheen 4.8s ease-in-out infinite;
+  animation-delay: var(--c-delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes s4CardSheen {
+  0%, 60% { left: -120%; }
+  100% { left: 145%; }
+}
+
+.s4-card:hover .s4-face--front {
+  border-color: #FF4D4D;
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.65),
+    0 0 22px rgba(255, 0, 0, 0.45);
+}
+
+.s4-card-num {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--red-vivid);
+  opacity: 0.9;
+}
+
+.s4-card-icon {
+  width: clamp(32px, 7.5vw, 42px);
+  height: clamp(32px, 7.5vw, 42px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2C0000 0%, var(--ink-black) 80%);
+  border: 1.5px solid var(--red-vivid);
+  color: var(--red-vivid);
+  font-size: clamp(0.95rem, 2.8vw, 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(255, 0, 0, 0.48);
+}
+
+.s4-card-front-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 3vw, 1.18rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-light);
+}
+
+.s4-card-tap {
+  font-size: clamp(0.56rem, 1.6vw, 0.66rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 210, 210, 0.72);
+}
+
+/* CARD BACK: Vivid Crimson & Ruby with Crisp Pure Black (#000000) Text */
+.s4-face--back {
+  z-index: 1;
+  transform: rotateY(180deg);
+  background: linear-gradient(150deg, #FF2424 0%, var(--red-vivid) 38%, var(--red-ruby) 100%);
+  border: 2.5px solid var(--ink-black);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.62),
+    0 0 28px rgba(255, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  color: var(--ink-black);
+  gap: clamp(6px, 1.2vh, 10px);
+}
+
+.s4-card.is-flipped .s4-face--back {
+  z-index: 3;
+}
+
+.s4-face--back::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+}
+
+.s4-back-tag {
+  font-size: clamp(0.64rem, 1.8vw, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-black);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(0, 0, 0, 0.55);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.s4-back-text {
+  font-size: clamp(0.95rem, 2.7vw, 1.32rem);
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--ink-black);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+/* Action Row */
+.s4-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.s4-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--red-vivid);
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--ink-light);
+  font-family: var(--font-ui);
+  font-size: clamp(0.74rem, 2.1vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 0, 0, 0.28);
+  transition: transform 0.25s var(--ease-spring), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.s4-secondary-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: var(--ink-black);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 0, 0, 0.55);
+}
+
+.s4-secondary-btn:active {
+  transform: scale(0.95);
+}
+
+.s4-secondary-btn.cta-btn--blink {
+  color: var(--ink-black);
+  border: 2px solid var(--ink-black);
+  font-weight: 800;
+}
+
+/* Compact Short-Screen Polish (iPhone SE / Small Android) */
+@media (max-height: 690px) {
+  .s4-content {
+    gap: 6px;
+  }
+  .s4-card {
+    height: 118px;
+  }
+  .s4-card-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+  .s4-card-tap {
+    display: none;
+  }
+  .s4-back-text {
+    font-size: 0.86rem;
+    line-height: 1.25;
+  }
+}

@@ -1,0 +1,559 @@
+/* ==========================================================================
+   AYESHA BIRTHDAY — DESIGN TOKENS & CROSS-DEVICE MOBILE-FIRST FOUNDATION
+   Palette:
+     - Deep Crimson BG:  #830000
+     - Rich Ruby Mid:    #BC0202
+     - Vivid Red Accent: #FF0000
+     - Pure Black Ink:   #000000
+   ========================================================================== */
+
+:root {
+  /* Exact User Color Palette */
+  --bg-crimson: #830000;
+  --red-ruby: #BC0202;
+  --red-vivid: #FF0000;
+  --ink-black: #000000;
+
+  /* Derived Tints & Opacities for Depth & Readability */
+  --bg-deepest: #4A0000;
+  --ink-light: #FFF5F5;
+  --ink-soft: rgba(255, 240, 240, 0.82);
+  --border-vivid: rgba(255, 0, 0, 0.55);
+  --border-dark: rgba(0, 0, 0, 0.45);
+  --shadow-deep: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --glow-red: 0 0 32px rgba(255, 0, 0, 0.45);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Safe-area Insets (iPhone Notch, Dynamic Island, Home Indicator) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Motion Curves */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Reset & Touch Polish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--bg-crimson);
+  color: var(--ink-light);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ambient Background Canvas */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Foreground Blazing Fireworks Canvas */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* Layered Crimson Velvet Lighting */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 42%,
+    var(--red-ruby) 0%,
+    var(--bg-crimson) 54%,
+    var(--bg-deepest) 100%
+  );
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.glow-orb--top {
+  width: min(75vw, 520px);
+  height: min(75vw, 520px);
+  top: -18%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--red-vivid) 0%, transparent 72%);
+  animation: orbDriftTop 9s ease-in-out infinite alternate;
+}
+
+.glow-orb--bottom {
+  width: min(85vw, 600px);
+  height: min(85vw, 600px);
+  bottom: -28%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--ink-black) 0%, transparent 70%);
+  opacity: 0.6;
+  animation: orbDriftBottom 11s ease-in-out infinite alternate;
+}
+
+.velvet-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.9) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+@keyframes orbDriftTop {
+  0% { transform: translate(-50%, 0) scale(1); }
+  100% { transform: translate(-46%, 6%) scale(1.12); }
+}
+
+@keyframes orbDriftBottom {
+  0% { transform: translate(-50%, 0) scale(1); }
+  100% { transform: translate(-54%, -5%) scale(1.08); }
+}
+
+/* ==========================================================================
+   FULL-SCREEN STAGE & SECTION TRANSITION ENGINE
+   ========================================================================== */
+.stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(var(--safe-top) + clamp(16px, 3vh, 32px))
+    calc(var(--safe-right) + clamp(16px, 5vw, 40px))
+    calc(var(--safe-bottom) + clamp(20px, 3.5vh, 36px))
+    calc(var(--safe-left) + clamp(16px, 5vw, 40px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.04) translateY(24px);
+  transition:
+    opacity 0.75s var(--ease-luxury),
+    transform 0.85s var(--ease-luxury),
+    visibility 0.75s;
+  will-change: transform, opacity;
+}
+
+.scene--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+.scene--exiting-up {
+  opacity: 0;
+  transform: scale(0.94) translateY(-48px);
+}
+
+.scene--exiting-down {
+  opacity: 0;
+  transform: scale(0.94) translateY(48px);
+}
+
+/* ==========================================================================
+   VELVET CURTAIN TRANSITION OVERLAY
+   ========================================================================== */
+.transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  background: linear-gradient(
+    90deg,
+    #490000 0%,
+    var(--bg-crimson) 22%,
+    var(--red-ruby) 50%,
+    var(--bg-crimson) 78%,
+    #2B0000 100%
+  );
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+  will-change: transform;
+  transition: transform 0.68s var(--ease-luxury);
+}
+
+.curtain-panel--left {
+  left: 0;
+  transform: translateX(-105%);
+  border-right: 2px solid var(--red-vivid);
+}
+
+.curtain-panel--right {
+  right: 0;
+  transform: translateX(105%);
+  border-left: 2px solid var(--red-vivid);
+}
+
+.curtain-sheen {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.22) 0px,
+    rgba(0, 0, 0, 0.02) 22px,
+    rgba(255, 0, 0, 0.09) 42px,
+    rgba(0, 0, 0, 0.22) 64px
+  );
+}
+
+.curtain-center-flash {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%) scaleY(0);
+  background: var(--red-vivid);
+  box-shadow: 0 0 28px 10px rgba(255, 0, 0, 0.75);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-luxury);
+}
+
+.transition-curtain.is-closing .curtain-panel--left {
+  transform: translateX(0%);
+}
+
+.transition-curtain.is-closing .curtain-panel--right {
+  transform: translateX(0%);
+}
+
+.transition-curtain.is-flash .curtain-center-flash {
+  opacity: 1;
+  transform: translateX(-50%) scaleY(1);
+}
+
+/* Radial Crimson Bloom Transition (used between later sections) */
+.transition-bloom {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.transition-bloom__circle {
+  width: 120vmax;
+  height: 120vmax;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--red-vivid) 0%,
+    var(--red-ruby) 42%,
+    var(--bg-crimson) 76%,
+    var(--ink-black) 100%
+  );
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.62s var(--ease-luxury), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.transition-bloom.is-blooming .transition-bloom__circle {
+  transform: scale(1.35);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   SHARED PRIMARY CTA BUTTON (Bold Black Text on Vivid Crimson Red)
+   ========================================================================== */
+.cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 14px clamp(26px, 6vw, 38px);
+  border: 2px solid var(--ink-black);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--red-vivid) 0%, var(--red-ruby) 100%);
+  color: var(--ink-black);
+  font-family: var(--font-ui);
+  font-size: clamp(0.84rem, 2.5vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(255, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition:
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.6),
+    0 0 36px rgba(255, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.cta-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.cta-btn:focus-visible {
+  outline: 3px solid var(--ink-light);
+  outline-offset: 4px;
+}
+
+.cta-btn__shine-mask {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cta-btn__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: btnShine 2.4s var(--ease-luxury) infinite;
+}
+
+.cta-btn__text,
+.cta-btn__icon {
+  position: relative;
+  z-index: 2;
+}
+
+/* Eye-Catching Blinking CTA Variant */
+.cta-btn--blink {
+  overflow: visible;
+  animation: ctaBlink 1.15s ease-in-out infinite;
+}
+
+.cta-btn--blink:hover {
+  animation-play-state: paused;
+  transform: translateY(-3px) scale(1.05);
+}
+
+.cta-btn__ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid var(--red-vivid);
+  opacity: 0;
+  pointer-events: none;
+  animation: ctaRingPulse 1.6s ease-out infinite;
+}
+
+.cta-btn__ring--2 {
+  animation-delay: 0.8s;
+}
+
+@keyframes ctaBlink {
+  0%, 100% {
+    background: linear-gradient(135deg, #FF0000 0%, #BC0202 100%);
+    filter: brightness(1);
+    transform: scale(1);
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.55),
+      0 0 14px rgba(255, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  45%, 55% {
+    background: linear-gradient(135deg, #FF3B3B 0%, #FF0000 100%);
+    filter: brightness(1.25);
+    transform: scale(1.045);
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.6),
+      0 0 38px rgba(255, 0, 0, 0.95),
+      0 0 65px rgba(255, 0, 0, 0.55),
+      inset 0 0 16px rgba(255, 255, 255, 0.45);
+  }
+}
+
+@keyframes ctaRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.26, 1.62);
+    opacity: 0;
+  }
+}
+
+.cta-btn__icon {
+  display: inline-flex;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+.cta-btn:hover .cta-btn__icon {
+  transform: translateX(4px);
+}
+
+.cta-btn--compact {
+  min-height: 46px;
+  padding: 12px 26px;
+  font-size: 0.82rem;
+}
+
+@keyframes btnShine {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+/* ==========================================================================
+   FLOATING PROGRESS DOTS
+   ========================================================================== */
+.scene-dots {
+  position: fixed;
+  right: calc(var(--safe-right) + clamp(10px, 2.5vw, 24px));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scene-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-black);
+  background: rgba(255, 0, 0, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    height 0.35s var(--ease-spring),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.scene-dot--active {
+  height: 28px;
+  background: var(--red-vivid);
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.8);
+}
+
+/* ==========================================================================
+   SECTION 2 PLACEHOLDER STAGE (UNTIL WE BUILD SECTION 2)
+   ========================================================================== */
+.s2-preview__card {
+  width: min(92vw, 460px);
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(188, 2, 2, 0.42), rgba(0, 0, 0, 0.48));
+  border: 1.5px solid var(--border-vivid);
+  box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.s2-preview__pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--red-vivid);
+  color: var(--ink-black);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  border: 1.5px solid var(--ink-black);
+}
+
+.s2-preview__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 700;
+  color: var(--ink-light);
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+.s2-preview__text {
+  font-size: clamp(0.92rem, 2.5vw, 1rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}

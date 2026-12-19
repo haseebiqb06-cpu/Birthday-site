@@ -1,0 +1,560 @@
+/* ==========================================================================
+   SECTION 3: MAKE A WISH — INTERACTIVE LUXURY BIRTHDAY CAKE FOR AYESHA
+   Palette: #830000 (bg), #BC0202 (ruby), #FF0000 (vivid), #000000 (black)
+   ========================================================================== */
+
+.s3 {
+  overflow: hidden;
+}
+
+/* Soft Warm Candlelight Backdrop Halo */
+.s3-halo {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: min(88vw, 520px);
+  height: min(88vw, 520px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 190, 90, 0.24) 0%,
+    rgba(255, 0, 0, 0.22) 38%,
+    transparent 70%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.8s ease, transform 0.8s var(--ease-luxury);
+  animation: s3HaloFlicker 2.8s ease-in-out infinite alternate;
+}
+
+.s3.is-wished .s3-halo {
+  background: radial-gradient(
+    circle,
+    rgba(255, 230, 150, 0.34) 0%,
+    rgba(255, 0, 0, 0.35) 45%,
+    transparent 74%
+  );
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+@keyframes s3HaloFlicker {
+  0% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+/* Main Centered Column */
+.s3-content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(10px, 2vh, 18px);
+}
+
+/* Staggered Entrance */
+.s3-anim {
+  opacity: 0;
+  transform: translateY(26px) scale(0.96);
+  transition:
+    opacity 0.72s var(--ease-luxury),
+    transform 0.82s var(--ease-spring);
+  transition-delay: var(--s3-delay, 0s);
+}
+
+.s3.is-entered .s3-anim {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Top Pill (Black Text on Vivid Red) */
+.s3-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red-ruby), var(--red-vivid), var(--red-ruby));
+  border: 1.5px solid var(--ink-black);
+  color: var(--ink-black);
+  font-size: clamp(0.65rem, 2vw, 0.76rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 0, 0, 0.45);
+}
+
+/* Header */
+.s3-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.s3-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 8.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--ink-light);
+  text-shadow:
+    0 4px 0 var(--ink-black),
+    0 12px 28px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(255, 0, 0, 0.45);
+}
+
+.s3-title em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.15em;
+  color: #FFE699;
+  text-shadow: 0 3px 0 var(--ink-black), 0 0 22px rgba(255, 190, 80, 0.65);
+}
+
+.s3-status {
+  min-height: 1.5em;
+  font-size: clamp(0.84rem, 2.5vw, 0.98rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: color 0.35s ease, transform 0.35s var(--ease-spring);
+}
+
+.s3.is-wished .s3-status {
+  color: #FFE699;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 200, 90, 0.55);
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   LUXURY INTERACTIVE RED VELVET & BLACK GANACHE CAKE
+   ========================================================================== */
+.s3-cake-stage {
+  position: relative;
+  width: clamp(250px, 72vw, 330px);
+  height: clamp(210px, 34vh, 265px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  margin-block: clamp(4px, 1vh, 10px);
+}
+
+/* Candle Row Perched on Top Tier */
+.s3-candles {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 3.2vw, 18px);
+  margin-bottom: -6px;
+}
+
+.s3-candle {
+  position: relative;
+  width: clamp(28px, 8vw, 38px);
+  height: clamp(72px, 12vh, 88px);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.s3-candle:hover {
+  transform: translateY(-3px);
+}
+
+.s3-candle:active {
+  transform: scale(0.93);
+}
+
+/* Glowing Living Flame */
+.s3-flame-wrap {
+  position: relative;
+  width: 22px;
+  height: 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 2px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.s3-flame-aura {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 110, 0.72) 0%, rgba(255, 0, 0, 0.32) 50%, transparent 72%);
+  pointer-events: none;
+  animation: flameAura 0.9s ease-in-out infinite alternate;
+  animation-delay: var(--f-delay, 0s);
+}
+
+.s3-flame {
+  position: relative;
+  width: 14px;
+  height: 24px;
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  background: radial-gradient(circle at 50% 72%, #FFFFFF 0%, #FFE699 35%, #FF8C1A 68%, #FF0000 100%);
+  box-shadow:
+    0 0 12px rgba(255, 215, 100, 0.95),
+    0 0 24px rgba(255, 0, 0, 0.75);
+  transform-origin: bottom center;
+  animation: flameDance 0.55s ease-in-out infinite alternate;
+  animation-delay: var(--f-delay, 0s);
+}
+
+.s3-flame::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 6px;
+  height: 11px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+@keyframes flameDance {
+  0% { transform: scale(0.94, 1.05) rotate(-4deg); }
+  50% { transform: scale(1.04, 0.96) rotate(3deg); }
+  100% { transform: scale(0.98, 1.08) rotate(-2deg); }
+}
+
+@keyframes flameAura {
+  0% { opacity: 0.65; transform: translateX(-50%) scale(0.9); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+}
+
+/* Rising Smoke Wisp When Blown Out */
+.s3-smoke {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 240, 240, 0.65);
+  filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.s3-candle.is-out .s3-flame-wrap {
+  opacity: 0;
+  transform: scale(0.2) translateY(8px);
+}
+
+.s3-candle.is-out .s3-smoke {
+  animation: smokeRise 1.4s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, 0) scale(0.8);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate(-25%, -26px) scale(2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-65%, -56px) scale(3.2);
+  }
+}
+
+/* Wick + Striped Luxury Candle Stick */
+.s3-wick {
+  width: 2px;
+  height: 6px;
+  background: var(--ink-black);
+  border-radius: 2px;
+}
+
+.s3-stick {
+  width: 12px;
+  height: clamp(36px, 6.2vh, 46px);
+  border-radius: 4px 4px 2px 2px;
+  border: 1.5px solid var(--ink-black);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--red-vivid) 0px,
+    var(--red-vivid) 5px,
+    var(--ink-black) 5px,
+    var(--ink-black) 9px
+  );
+  box-shadow: inset -3px 0 6px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.s3-candle--alt .s3-stick {
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFE699 0px,
+    #FFE699 4px,
+    var(--red-ruby) 4px,
+    var(--red-ruby) 9px
+  );
+}
+
+/* Top Cake Tier */
+.s3-tier {
+  position: relative;
+  border: 2px solid var(--ink-black);
+  overflow: hidden;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.58),
+    inset 0 8px 14px rgba(255, 255, 255, 0.12),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.45);
+}
+
+.s3-tier--top {
+  z-index: 4;
+  width: 68%;
+  height: clamp(54px, 8.6vh, 66px);
+  border-radius: 14px 14px 6px 6px;
+  background: linear-gradient(90deg, #5A0000 0%, var(--red-ruby) 34%, var(--red-vivid) 54%, var(--bg-crimson) 85%, #420000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -4px;
+}
+
+/* Glossy Black Ganache Drip Along Top Edge */
+.s3-drips {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.s3-drips span {
+  display: block;
+  width: 14%;
+  height: var(--dh, 14px);
+  background: linear-gradient(180deg, #000000 0%, #1C0000 100%);
+  border-radius: 0 0 99px 99px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Engraved "19" Age Medallion on Top Tier */
+.s3-age-badge {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  min-width: 44px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #262626 0%, var(--ink-black) 75%);
+  border: 2px solid var(--red-vivid);
+  color: #FFE699;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.65),
+    0 0 16px rgba(255, 0, 0, 0.55);
+}
+
+/* Engraved Cake Plaque */
+.s3-plaque {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--ink-black);
+  border: 1.5px solid var(--red-vivid);
+  color: #FFE699;
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 3.4vw, 1.32rem);
+  line-height: 1.15;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 12px rgba(255, 0, 0, 0.45);
+}
+
+.s3-plaque--bottom {
+  align-self: center;
+  margin-top: 14px;
+  padding: 2px 16px;
+  white-space: nowrap;
+}
+
+/* Bottom Cake Tier */
+.s3-tier--bottom {
+  z-index: 3;
+  width: 92%;
+  height: clamp(66px, 10.4vh, 80px);
+  border-radius: 14px 14px 10px 10px;
+  background: linear-gradient(90deg, #470000 0%, var(--bg-crimson) 26%, var(--red-ruby) 52%, var(--bg-crimson) 80%, #360000 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.s3-ribbon-band {
+  width: 100%;
+  height: 12px;
+  margin-top: auto;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--ink-black), var(--red-vivid), var(--ink-black), var(--red-vivid), var(--ink-black));
+  border-top: 1px solid var(--ink-black);
+  border-bottom: 1px solid var(--ink-black);
+  opacity: 0.92;
+}
+
+.s3-pearls {
+  position: absolute;
+  bottom: 2px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.s3-pearls span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FF5C5C, var(--red-vivid) 60%, var(--ink-black) 100%);
+  border: 1px solid var(--ink-black);
+}
+
+/* Glossy Obsidian Cake Stand */
+.s3-plate {
+  position: relative;
+  z-index: 2;
+  width: 106%;
+  height: 16px;
+  margin-top: -3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #000000 0%, #2A0000 35%, #FF0000 50%, #2A0000 65%, #000000 100%);
+  border: 2px solid var(--ink-black);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.78), 0 0 22px rgba(255, 0, 0, 0.32);
+}
+
+/* Wish Granted Celebration Banner */
+.s3-wish-banner {
+  max-width: 440px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(188, 2, 2, 0.45), rgba(0, 0, 0, 0.68));
+  border: 1.5px solid var(--red-vivid);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 0, 0, 0.32);
+  font-size: clamp(0.84rem, 2.5vw, 0.95rem);
+  line-height: 1.5;
+  color: var(--ink-light);
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  max-height: 0;
+  padding-block: 0;
+  border-width: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.55s var(--ease-luxury),
+    transform 0.6s var(--ease-spring),
+    max-height 0.55s var(--ease-luxury),
+    padding 0.45s ease;
+}
+
+.s3.is-wished .s3-wish-banner {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  max-height: 120px;
+  padding: 10px 18px;
+  border-width: 1.5px;
+}
+
+/* Action Buttons Row */
+.s3-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.s3-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--red-vivid);
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--ink-light);
+  font-family: var(--font-ui);
+  font-size: clamp(0.75rem, 2.2vw, 0.84rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 0, 0, 0.28);
+  transition: transform 0.25s var(--ease-spring), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.s3-secondary-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: var(--ink-black);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 0, 0, 0.55);
+}
+
+.s3-secondary-btn:active {
+  transform: scale(0.95);
+}
+
+.s3-secondary-btn.cta-btn--blink {
+  color: var(--ink-black);
+  border: 2px solid var(--ink-black);
+  font-weight: 800;
+}
+
+/* Short-Screen Mobile Polish (iPhone SE / Landscape) */
+@media (max-height: 690px) {
+  .s3-content {
+    gap: 8px;
+  }
+  .s3-cake-stage {
+    height: 184px;
+    margin-block: 0;
+  }
+  .s3-title {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+  }
+  .s3-candle {
+    height: 62px;
+  }
+  .s3-tier--top {
+    height: 48px;
+  }
+  .s3-tier--bottom {
+    height: 56px;
+  }
+}

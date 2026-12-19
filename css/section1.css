@@ -1,0 +1,520 @@
+/* ==========================================================================
+   SECTION 1: THE VELVET SEAL — OPENING REVEAL FOR AYESHA
+   ========================================================================== */
+
+.s1 {
+  overflow: hidden;
+}
+
+/* Decorative Luxury Editorial Corner Frame */
+.s1-frame {
+  position: absolute;
+  inset:
+    calc(var(--safe-top) + clamp(12px, 2.5vh, 26px))
+    calc(var(--safe-right) + clamp(12px, 3vw, 28px))
+    calc(var(--safe-bottom) + clamp(12px, 2.5vh, 26px))
+    calc(var(--safe-left) + clamp(12px, 3vw, 28px));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.s1-corner {
+  position: absolute;
+  width: clamp(24px, 5vw, 44px);
+  height: clamp(24px, 5vw, 44px);
+  border-color: var(--red-vivid);
+  opacity: 0.7;
+  transition: transform 0.6s var(--ease-luxury), opacity 0.6s ease;
+}
+
+.s1-corner--tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--red-vivid);
+  border-left: 2px solid var(--red-vivid);
+  box-shadow: -2px -2px 0 var(--ink-black);
+}
+
+.s1-corner--tr {
+  top: 0;
+  right: 0;
+  border-top: 2px solid var(--red-vivid);
+  border-right: 2px solid var(--red-vivid);
+  box-shadow: 2px -2px 0 var(--ink-black);
+}
+
+.s1-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid var(--red-vivid);
+  border-left: 2px solid var(--red-vivid);
+  box-shadow: -2px 2px 0 var(--ink-black);
+}
+
+.s1-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid var(--red-vivid);
+  border-right: 2px solid var(--red-vivid);
+  box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+/* Giant Background Kinetic Watermark (Pure Black Depth on #830000) */
+.s1-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 26vw, 19rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-black);
+  opacity: 0.14;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  animation: watermarkBreathe 8s ease-in-out infinite alternate;
+}
+
+@keyframes watermarkBreathe {
+  0% { transform: translate(-50%, -50%) scale(0.98); opacity: 0.11; }
+  100% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.18; }
+}
+
+/* Main Centered Vertical Layout (Fits iPhone SE up to 4K Desktop without clipping) */
+.s1-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(12px, 2.4vh, 24px);
+}
+
+/* Staggered Reveal System */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition:
+    opacity 0.8s var(--ease-luxury),
+    transform 0.9s var(--ease-luxury);
+  transition-delay: var(--delay, 0s);
+}
+
+.s1.is-ready .reveal-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Top Ribbon Badge (Black Text on Vivid Red) */
+.s1-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--red-ruby), var(--red-vivid), var(--red-ruby));
+  border: 1.5px solid var(--ink-black);
+  color: var(--ink-black);
+  font-size: clamp(0.66rem, 2vw, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 0, 0, 0.38);
+}
+
+.s1-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-black);
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D CRIMSON ENVELOPE & WAX SEAL
+   ========================================================================== */
+.s1-envelope-wrap {
+  position: relative;
+  width: clamp(188px, 46vw, 250px);
+  height: clamp(134px, 32vw, 178px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: clamp(8px, 1.8vh, 18px);
+  perspective: 900px;
+}
+
+/* Rotating Orbital Sparkle Ring */
+.s1-orbit-ring {
+  position: absolute;
+  width: 136%;
+  height: 150%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 0, 0, 0.35);
+  animation: orbitSpin 18s linear infinite;
+  pointer-events: none;
+}
+
+.s1-spark {
+  position: absolute;
+  color: var(--red-vivid);
+  font-size: 0.9rem;
+  text-shadow: 0 0 12px var(--red-vivid);
+}
+
+.s1-spark--1 { top: -8px; left: 50%; transform: translateX(-50%); }
+.s1-spark--2 { bottom: -8px; left: 50%; transform: translateX(-50%); }
+.s1-spark--3 { left: -6px; top: 50%; transform: translateY(-50%); }
+.s1-spark--4 { right: -6px; top: 50%; transform: translateY(-50%); }
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.s1-envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  animation: envelopeFloat 4.2s ease-in-out infinite;
+  transition: transform 0.5s var(--ease-spring);
+}
+
+.s1-envelope:hover {
+  transform: translateY(-6px) scale(1.04);
+}
+
+.s1-envelope:active {
+  transform: scale(0.96);
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+.s1-envelope-aura {
+  position: absolute;
+  inset: -14%;
+  border-radius: 26px;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.52) 0%, transparent 68%);
+  filter: blur(20px);
+  z-index: 0;
+  animation: auraPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes auraPulse {
+  0% { opacity: 0.55; transform: scale(0.95); }
+  100% { opacity: 0.95; transform: scale(1.08); }
+}
+
+/* Envelope Base Back */
+.s1-env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #520000 0%, var(--bg-crimson) 100%);
+  border: 2px solid var(--ink-black);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.62);
+  z-index: 1;
+}
+
+/* Inner Rising Birthday Card */
+.s1-env-card {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 10%;
+  height: 82%;
+  border-radius: 10px;
+  background: linear-gradient(160deg, var(--red-vivid) 0%, var(--red-ruby) 100%);
+  border: 2px solid var(--ink-black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px;
+  z-index: 2;
+  transform: translateY(0);
+  transition: transform 0.7s var(--ease-spring), box-shadow 0.5s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.s1-env-card-label {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--ink-black);
+}
+
+.s1-env-card-name {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  line-height: 1.05;
+  color: var(--ink-black);
+}
+
+.s1-env-card-line {
+  width: 38%;
+  height: 2px;
+  background: var(--ink-black);
+  border-radius: 99px;
+}
+
+/* Front Pocket Fold */
+.s1-env-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  z-index: 3;
+  background:
+    linear-gradient(212deg, transparent 49%, rgba(0, 0, 0, 0.32) 49.5%, var(--red-ruby) 50.5%, var(--bg-crimson) 100%),
+    linear-gradient(148deg, transparent 49%, rgba(0, 0, 0, 0.32) 49.5%, var(--red-ruby) 50.5%, #650000 100%);
+  border: 2px solid var(--ink-black);
+  box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Top Triangular Flap (3D Rotates Open) */
+.s1-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 4;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.65s var(--ease-luxury);
+  background: linear-gradient(180deg, var(--red-ruby) 0%, var(--bg-crimson) 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+}
+
+.s1-env-flap::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(0 0, 100% 0, 50% 96%);
+  border-top: 2px solid rgba(255, 0, 0, 0.6);
+}
+
+/* Raised Black & Vivid Red Wax Seal */
+.s1-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(46px, 11vw, 58px);
+  height: clamp(46px, 11vw, 58px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.45s var(--ease-spring), opacity 0.35s ease;
+}
+
+.s1-seal-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #242424 0%, var(--ink-black) 70%);
+  border: 2.5px solid var(--red-vivid);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.72),
+    0 0 18px rgba(255, 0, 0, 0.65),
+    inset 0 2px 6px rgba(255, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.8vw, 1.75rem);
+  font-weight: 700;
+  color: var(--red-vivid);
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+
+.s1-seal-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--red-vivid);
+  opacity: 0;
+  animation: sealWave 2.4s ease-out infinite;
+}
+
+.s1-seal-pulse--2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes sealWave {
+  0% { transform: scale(0.85); opacity: 0.85; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+/* ENVELOPE OPENING STATE */
+.s1.is-opening .s1-envelope {
+  animation: none;
+  transform: scale(1.06);
+}
+
+.s1.is-opening .s1-seal {
+  transform: translate(-50%, -50%) scale(1.45) rotate(18deg);
+  opacity: 0;
+}
+
+.s1.is-opening .s1-env-flap {
+  transform: rotateX(175deg);
+  z-index: 1;
+}
+
+.s1.is-opening .s1-env-card {
+  transform: translateY(-58%) scale(1.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 0, 0, 0.75);
+}
+
+/* ==========================================================================
+   EDITORIAL TYPOGRAPHY BLOCK
+   ========================================================================== */
+.s1-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 1vh, 8px);
+}
+
+.s1-eyebrow {
+  font-size: clamp(0.76rem, 2.3vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.s1-title {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, 14vw, 6.2rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  color: var(--ink-light);
+  text-shadow:
+    0 4px 0 var(--ink-black),
+    0 12px 30px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(255, 0, 0, 0.45);
+}
+
+/* Kinetic Per-Letter Entrance + Subtle Shimmer Wave */
+.s1-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(34px) rotateX(-55deg);
+  transition:
+    opacity 0.65s var(--ease-luxury),
+    transform 0.8s var(--ease-spring);
+  transition-delay: calc(0.48s + var(--i) * 0.065s);
+}
+
+.s1.is-ready .s1-letter {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+  animation: letterGlow 4.5s ease-in-out infinite;
+  animation-delay: calc(1.3s + var(--i) * 0.14s);
+}
+
+@keyframes letterGlow {
+  0%, 70%, 100% {
+    color: var(--ink-light);
+    text-shadow: 0 4px 0 var(--ink-black), 0 12px 30px rgba(0, 0, 0, 0.65);
+  }
+  85% {
+    color: #FFFFFF;
+    text-shadow: 0 4px 0 var(--ink-black), 0 0 26px var(--red-vivid), 0 0 46px var(--red-vivid);
+  }
+}
+
+.s1-subtitle {
+  max-width: 34ch;
+  font-size: clamp(0.88rem, 2.6vw, 1.02rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.s1-actions {
+  margin-top: clamp(4px, 1vh, 10px);
+}
+
+/* Mobile Swipe Up Cue */
+.s1-swipe-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: clamp(2px, 1vh, 8px);
+  opacity: 0.78;
+}
+
+.s1-swipe-chevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.s1-swipe-chevrons span {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--red-vivid);
+  border-left: 2px solid var(--red-vivid);
+  transform: rotate(45deg);
+  animation: chevronBounce 1.7s ease-in-out infinite;
+}
+
+.s1-swipe-chevrons span:nth-child(2) {
+  animation-delay: 0.2s;
+  opacity: 0.6;
+}
+
+.s1-swipe-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@keyframes chevronBounce {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.35; }
+  50% { transform: rotate(45deg) translate(-3px, -3px); opacity: 1; }
+}
+
+/* Compact Short-Screen Adjustment (e.g. iPhone SE / Landscape Phones) */
+@media (max-height: 670px) {
+  .s1-content {
+    gap: 10px;
+  }
+  .s1-envelope-wrap {
+    width: 170px;
+    height: 120px;
+    margin-block: 4px;
+  }
+  .s1-title {
+    font-size: clamp(2.8rem, 11vw, 4rem);
+  }
+  .s1-swipe-cue {
+    display: none;
+  }
+}

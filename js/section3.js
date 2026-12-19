@@ -23,11 +23,11 @@ export function initSection3({ particles, engine }) {
   function updateStatus() {
     const remaining = candles.length - blownCount;
     if (remaining === candles.length) {
-      statusEl.textContent = 'Tap each glowing candle — or press Blow All to make your 19th birthday wish!';
+      statusEl.textContent = 'Tap each glowing candle — or press Blow All to blow them out!';
     } else if (remaining > 1) {
       statusEl.textContent = `${remaining} candles still glowing — keep going, Mree Pyari Ayesha!`;
     } else if (remaining === 1) {
-      statusEl.textContent = '1 last candle left — close your eyes and make a wish!';
+      statusEl.textContent = '1 last candle left — almost done, Mree Pyari Ayesha!';
     } else {
       statusEl.textContent = '✨ HAPPY 19TH BIRTHDAY, MREE PYARI AYESHA! ✨';
     }
